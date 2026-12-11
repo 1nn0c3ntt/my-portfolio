@@ -13,8 +13,11 @@
   <meta property="og:url" content="https://1nn0c3ntt.github.io/my-portfolio/ru/profiles-gallery.html" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -477,9 +480,10 @@
       .catalog-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/css/plain.css">
 </head>
 
-<body>
+<body data-hero="profiles">
 
   <nav>
     <a href="index.html" class="nav-logo">Andrei Blinov</a>
@@ -559,7 +563,7 @@
     </div>
 
     <div class="hero-left reveal">
-      <a href="visuals.html" class="back-link">← Назад к визуалу</a>
+      <a href="visuals.html" class="back-link">Назад к визуалу</a>
       <span class="hero-eyebrow">Коммерческий проект</span>
       <h1>Barthelme<br><em>LED Профили</em></h1>
     </div>
@@ -654,8 +658,8 @@
     <img id="modalImg" src="" alt="Project preview" />
     
     <div class="modal-nav">
-      <button id="modalPrev">← Назад</button>
-      <button id="modalNext">Вперед →</button>
+      <button id="modalPrev">Назад</button>
+      <button id="modalNext">Вперед</button>
     </div>
   </div>
 
@@ -716,5 +720,6 @@
       document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
     });
   </script>
+  <script src="../assets/js/hero-anim.js"></script>
 </body>
 </html>
