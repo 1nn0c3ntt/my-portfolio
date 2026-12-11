@@ -13,8 +13,11 @@
   <meta property="og:url" content="https://1nn0c3ntt.github.io/my-portfolio/motion.html" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -315,6 +318,11 @@
     .video-item.full {
       grid-column: span 2;
     }
+    .video-item:not(.full):last-child:nth-child(even) {
+      grid-column: span 2;
+      justify-self: center;
+      width: calc(50% - 1.5rem);
+    }
 
     .video-container {
       position: relative;
@@ -332,11 +340,28 @@
       width: 100%;
       margin: 0 auto;
     }
-    .video-container iframe {
+    .video-container.landscape {
+      padding-bottom: 75%;
+      width: 100%;
+    }
+    .video-container iframe,
+    .video-container video {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
       border: 0;
+      object-fit: cover;
+      display: block;
+    }
+    .video-container video {
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .video-container .video-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
     }
 
     .video-info {
@@ -353,7 +378,7 @@
     .video-item:not(.full) .video-info {
       text-align: center;
       align-items: center;
-      max-width: 380px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
@@ -482,19 +507,22 @@
       
       .video-gallery { grid-template-columns: 1fr; padding: 4rem 1.5rem 5rem; gap: 5rem; }
       .video-item.full { grid-column: span 1; }
+      .video-item:not(.full):last-child:nth-child(even) { grid-column: span 1; width: 100%; }
       
       .video-item.full .video-info { grid-template-columns: 1fr; gap: 1.5rem; }
       
       .video-container.vertical { max-width: 100%; padding-bottom: 125%; }
+      .video-item:not(.full) .video-info { max-width: 100%; }
       .video-item:not(.full) .video-info { max-width: 100%; text-align: left; align-items: flex-start; }
       .video-item:not(.full) .meta { align-items: flex-start; }
 
       footer { flex-direction: column; gap: 2rem; padding: 2.5rem 1.5rem 4rem; }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/plain.css">
 </head>
 
-<body>
+<body data-hero="motion">
 
   <nav>
     <a href="index.html" class="nav-logo">Andrei Blinov</a>
@@ -579,7 +607,7 @@
 
     <div class="hero-left reveal">
       <span class="hero-eyebrow">Animation & Editing</span>
-      <h1>Motion<br><em>Graphics</em></h1>
+      <h1>Product<br><em>Animation</em></h1>
     </div>
     
     <div class="hero-right reveal">
@@ -589,7 +617,7 @@
           <span>Years in<br>3D</span>
         </div>
       </div>
-      <p class="hero-desc">3D animation, motion edits, and storytelling. Available for commercial projects.</p>
+      <p class="hero-desc">Product animations for LED lighting: how a profile is installed, how it hangs and what the light does. Made in Blender.</p>
       <div class="hero-contact">
         <p>Open for work, just send me a message</p>
         <a href="mailto:andrei.blinov.3d@gmail.com">andrei.blinov.3d@gmail.com</a>
@@ -599,79 +627,93 @@
 
   <section class="video-gallery">
 
-    <div class="video-item full reveal">
-      <div class="video-container horizontal">
-        <iframe
-          src="https://player.cloudinary.com/embed/?cloud_name=dk80mnxk9&public_id=bau_anim_t9h8wf"
-          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-          allowfullscreen>
-        </iframe>
+    <div class="video-item feature reveal">
+      <div class="video-container portrait">
+        <video class="lazy-video" muted loop playsinline preload="none"
+          poster="images/web/posters/florenz-modular.webp"
+          disablepictureinpicture disableremoteplayback
+          controlslist="nodownload noplaybackrate noremoteplayback"
+          aria-label="FLORENZ · Modular">
+          <source data-src="videos/florenz-modular-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source data-src="videos/florenz-modular-1080.mp4" type="video/mp4">
+        </video>
+        <div class="video-shield"></div>
       </div>
       <div class="video-info">
-        <h2>Technical Visualization</h2>
-        <div>
-          <p>Construction process visualization: formwork setup, concrete pouring, lighting installation, and modular room assembly.</p>
-          <div class="meta">
+        <h2>FLORENZ · Modular</h2>
+        <p>One FLORENZ profile, many inserts: diffusers, a track rail with a spot, linear optics. The animation shows how the system is swapped and combined.</p>
+        <div class="meta">
+          <span><strong>Client:</strong> Josef Barthelme GmbH &amp; Co. KG</span>
+          <span><strong>Role:</strong> 3D animation, lighting, rendering</span>
+          <span><strong>Tools:</strong> Blender</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-item reveal">
+      <div class="video-container landscape">
+        <video class="lazy-video" muted loop playsinline preload="none"
+          poster="images/web/posters/florenz-beton.webp"
+          disablepictureinpicture disableremoteplayback
+          controlslist="nodownload noplaybackrate noremoteplayback"
+          aria-label="FLORENZ · Concrete">
+          <source data-src="videos/florenz-beton-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source data-src="videos/florenz-beton-1080.mp4" type="video/mp4">
+        </video>
+        <div class="video-shield"></div>
+      </div>
+      <div class="video-info">
+        <h2>FLORENZ · Concrete</h2>
+        <p>Product animation for the FLORENZ LED profile installed in a concrete ceiling. Made for the FLORENZ product page of Barthelme.</p>
+        <div class="meta">
+            <span><strong>Client:</strong> Josef Barthelme GmbH &amp; Co. KG</span>
             <span><strong>Role:</strong> 3D animation, lighting, rendering</span>
             <span><strong>Tools:</strong> Blender</span>
           </div>
-        </div>
       </div>
     </div>
-
     <div class="video-item reveal">
-      <div class="video-container vertical">
-        <iframe
-          src="https://player.cloudinary.com/embed/?cloud_name=dk80mnxk9&public_id=Animation_Messe_odcmir"
-          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-          allowfullscreen>
-        </iframe>
+      <div class="video-container landscape">
+        <video class="lazy-video" muted loop playsinline preload="none"
+          poster="images/web/posters/florenz-pendel.webp"
+          disablepictureinpicture disableremoteplayback
+          controlslist="nodownload noplaybackrate noremoteplayback"
+          aria-label="FLORENZ · Pendant">
+          <source data-src="videos/florenz-pendel-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source data-src="videos/florenz-pendel-1080.mp4" type="video/mp4">
+        </video>
+        <div class="video-shield"></div>
       </div>
       <div class="video-info">
-        <h2>Just Taste: Exhibition</h2>
-        <p>Seamless silent loop for exhibition screens, focused on product clarity and key features.</p>
+        <h2>FLORENZ · Pendant</h2>
+        <p>The suspended version of the FLORENZ profile, shown as a clean product loop.</p>
         <div class="meta">
-          <span><strong>Role:</strong> motion loop edit, product-focused pacing</span>
-          <span><strong>Tools:</strong> Premiere Pro</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="video-item reveal">
-      <div class="video-container vertical">
-        <iframe
-          src="https://player.cloudinary.com/embed/?cloud_name=dk80mnxk9&public_id=pants_1_axro8a"
-          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="video-info">
-        <h2>Paigh Apparel Ad</h2>
-        <p>Short social ad with dynamic cuts, pacing, and mood-driven product storytelling.</p>
-        <div class="meta">
-          <span><strong>Role:</strong> editing, pacing, storytelling cut</span>
-          <span><strong>Tools:</strong> Premiere Pro</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="video-item full reveal">
-      <div class="video-container horizontal">
-        <iframe
-          src="https://player.cloudinary.com/embed/?cloud_name=dk80mnxk9&public_id=Cat_vjckos"
-          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="video-info">
-        <h2>The Kiosk Scene</h2>
-        <div>
-          <p>Atmospheric environment animation focused on mood, volumetric lighting, and snow particles.</p>
-          <div class="meta">
-            <span><strong>Role:</strong> 3D environment, lighting, animation</span>
-            <span><strong>Tools:</strong> Blender, Premiere Pro</span>
+            <span><strong>Client:</strong> Josef Barthelme GmbH &amp; Co. KG</span>
+            <span><strong>Role:</strong> 3D animation, lighting, rendering</span>
+            <span><strong>Tools:</strong> Blender</span>
           </div>
-        </div>
+      </div>
+    </div>
+    <div class="video-item reveal">
+      <div class="video-container landscape">
+        <video class="lazy-video" muted loop playsinline preload="none"
+          poster="images/web/posters/florenz-unterputz.webp"
+          disablepictureinpicture disableremoteplayback
+          controlslist="nodownload noplaybackrate noremoteplayback"
+          aria-label="FLORENZ · Recessed">
+          <source data-src="videos/florenz-unterputz-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source data-src="videos/florenz-unterputz-1080.mp4" type="video/mp4">
+        </video>
+        <div class="video-shield"></div>
+      </div>
+      <div class="video-info">
+        <h2>FLORENZ · Recessed</h2>
+        <p>Flush installation of the FLORENZ profile in a drywall ceiling, step by step.</p>
+        <div class="meta">
+            <span><strong>Client:</strong> Josef Barthelme GmbH &amp; Co. KG</span>
+            <span><strong>Role:</strong> 3D animation, lighting, rendering</span>
+            <span><strong>Tools:</strong> Blender</span>
+          </div>
       </div>
     </div>
 
@@ -702,6 +744,32 @@
     }, { threshold: 0.1 });
     revealEls.forEach(el => io.observe(el));
 
+    // Videos: load only when near the viewport, play while visible, no download UI
+    const lazyVideos = document.querySelectorAll('video.lazy-video');
+    const loadVideo = (v) => {
+      if (v.dataset.loaded) return;
+      v.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; });
+      v.load();
+      v.dataset.loaded = '1';
+    };
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          loadVideo(v);
+          const p = v.play();
+          if (p && p.catch) p.catch(() => {});
+        } else if (v.dataset.loaded) {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '200px 0px', threshold: 0.15 });
+    lazyVideos.forEach(v => vio.observe(v));
+    document.querySelectorAll('.video-container').forEach(c => {
+      c.addEventListener('contextmenu', e => e.preventDefault());
+      c.addEventListener('dragstart', e => e.preventDefault());
+    });
+
     const burger = document.getElementById('burger');
     const navMenu = document.getElementById('nav-menu');
 
@@ -711,5 +779,6 @@
       document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
     });
   </script>
+  <script src="assets/js/hero-anim.js"></script>
 </body>
 </html>

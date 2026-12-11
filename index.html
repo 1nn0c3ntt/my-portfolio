@@ -13,8 +13,11 @@
   <meta property="og:url" content="https://1nn0c3ntt.github.io/my-portfolio/index.html" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -632,9 +635,10 @@
       footer { flex-direction: column; gap: 2rem; padding: 2.5rem 1.5rem 4rem; }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/plain.css">
 </head>
 
-<body>
+<body data-hero="about">
 
   <nav>
     <a href="index.html" class="nav-logo">Andrei Blinov</a>
@@ -715,7 +719,7 @@
           <a href="visuals.html" class="cta-btn">View Portfolio</a>
           
           <div class="cv-dropdown">
-            <span class="cta-link">View CV →</span>
+            <span class="cta-link">View CV</span>
             <div class="dropdown-menu">
               <a href="Andrei_Blinov_CV_EN.html">EN</a>
               <a href="Andrei_Blinov_CV_DE.html">DE</a>
@@ -868,5 +872,6 @@
       document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
     });
   </script>
+  <script src="assets/js/hero-anim.js"></script>
 </body>
 </html>
